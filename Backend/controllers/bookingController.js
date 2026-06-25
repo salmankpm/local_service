@@ -42,13 +42,15 @@ const createBooking = asyncHandler(async (req, res) => {
 
   // Real-time socket notification
   const io = req.app.get('io');
-  io.to(`worker:${workerId}`).emit('new-booking', {
-    bookingId: booking._id,
-    service,
-    user:      req.user.name,
-    scheduledAt,
-    address,
-  });
+  if (io) {
+    io.to(`worker:${workerId}`).emit('new-booking', {
+      bookingId: booking._id,
+      service,
+      user:      req.user.name,
+      scheduledAt,
+      address,
+    });
+  }
 
   // Push notification
   await notifyNewBooking(workerUser.fcmToken, req.user.name, service);
@@ -142,7 +144,9 @@ const updateBookingStatus = asyncHandler(async (req, res) => {
 
   // Real-time socket update
   const io = req.app.get('io');
-  io.to(`booking:${booking._id}`).emit('booking-update', { bookingId: booking._id, status });
+  if (io) {
+    io.to(`booking:${booking._id}`).emit('booking-update', { bookingId: booking._id, status });
+  }
 
   // Push notifications
   if (status === 'accepted')  await notifyBookingAccepted(booking.user.fcmToken, req.user.name);
@@ -174,11 +178,13 @@ const sendMessage = asyncHandler(async (req, res) => {
 
   // Real-time socket
   const io = req.app.get('io');
-  io.to(`booking:${booking._id}`).emit('new-message', {
-    sender: req.user.name,
-    text,
-    sentAt: msg.sentAt,
-  });
+  if (io) {
+    io.to(`booking:${booking._id}`).emit('new-message', {
+      sender: req.user.name,
+      text,
+      sentAt: msg.sentAt,
+    });
+  }
 
   res.json({ success: true, message: msg });
 });

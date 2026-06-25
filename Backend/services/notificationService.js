@@ -5,15 +5,24 @@
 // ─────────────────────────────────────────────────────────────
 
 // ── Twilio SMS ────────────────────────────────
+const isTwilioPlaceholder =
+  !process.env.TWILIO_ACCOUNT_SID ||
+  process.env.TWILIO_ACCOUNT_SID.startsWith('ACxxxx') ||
+  process.env.TWILIO_ACCOUNT_SID === 'ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
+
 let twilioClient = null;
-try {
-  const twilio = require('twilio');
-  twilioClient = twilio(
-    process.env.TWILIO_ACCOUNT_SID,
-    process.env.TWILIO_AUTH_TOKEN
-  );
-} catch {
-  console.warn('Twilio not configured — SMS disabled');
+if (!isTwilioPlaceholder) {
+  try {
+    const twilio = require('twilio');
+    twilioClient = twilio(
+      process.env.TWILIO_ACCOUNT_SID,
+      process.env.TWILIO_AUTH_TOKEN
+    );
+  } catch {
+    console.warn('Twilio not configured — SMS disabled');
+  }
+} else {
+  console.warn('Twilio using placeholder credentials — SMS disabled (Console log fallback)');
 }
 
 /**
