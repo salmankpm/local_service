@@ -2,7 +2,7 @@
 //  Sewa — Backend Entry Point
 //  Node.js + Express + Socket.io + MongoDB
 // ─────────────────────────────────────────────────────────────
-
+import cors from 'cors';
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
