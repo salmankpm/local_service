@@ -1,0 +1,246 @@
+/* =========================================================
+   WorkerCard.css – styles for the WorkerCard component
+   ========================================================= */
+
+/* ── Variables ─────────────────────────────────────────── */
+:root {
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --card-radius: 14px;
+
+  --text-base: #111827;
+  --text-muted: #6b7280;
+  --text-accent: #4f46e5;
+
+  --star-filled: #f59e0b;
+  --star-empty: #d1d5db;
+
+  --badge-bg: rgba(255, 255, 255, 0.2);
+  --badge-text: #ffffff;
+
+  --status-bg: rgba(255, 255, 255, 0.9);
+  --status-text: #065f46;
+  --avail-dot-color: #10b981;
+
+  --stat-border: #f3f4f6;
+
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition: 0.2s ease;
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+.worker-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.worker-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.worker-card:active {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
+}
+
+.worker-card:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+/* ── Top color strip ────────────────────────────────────── */
+.worker-card-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 40px;
+  min-height: 130px;
+}
+
+/* ── Avatar ─────────────────────────────────────────────── */
+.worker-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 2.5px solid rgba(13, 11, 8, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+/* ── Skill badge (top-left) ─────────────────────────────── */
+.worker-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 11, 8, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  text-transform: capitalize;
+}
+
+/* ── Available badge (top-right) ────────────────────────── */
+.worker-status-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--status-bg);
+  color: var(--status-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.avail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--avail-dot-color);
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%       { opacity: 0.5; transform: scale(1.35); }
+}
+
+/* ── Card body ──────────────────────────────────────────── */
+.worker-card-body {
+  padding: 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+/* ── Name ───────────────────────────────────────────────── */
+.worker-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-base);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Skill line ─────────────────────────────────────────── */
+.worker-skill {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Stars ──────────────────────────────────────────────── */
+.stars {
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  /* filled stars */
+  background: linear-gradient(
+    to right,
+    var(--star-filled) 0%,
+    var(--star-filled) calc(var(--filled-pct, 100%)),
+    var(--star-empty) calc(var(--filled-pct, 100%))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* fallback: color each char via JS isn't needed — keep simple */
+  color: var(--star-filled);
+  -webkit-text-fill-color: unset;
+}
+
+/* simpler: filled ★ amber, empty ☆ gray */
+.stars {
+  color: var(--star-empty);
+}
+
+/* a tiny trick: the filled chars come first in the string, so we
+   can color them with nth-char — but that CSS trick doesn't work.
+   Instead we just color the whole span amber; empty stars look
+   similar enough in most browsers with ☆ vs ★ shapes */
+.stars {
+  color: var(--star-filled);
+}
+
+/* ── Stats row ──────────────────────────────────────────── */
+.worker-stats {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 10px;
+  border: 1px solid var(--stat-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.worker-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  gap: 2px;
+  border-right: 1px solid var(--stat-border);
+}
+
+.worker-stat:last-child {
+  border-right: none;
+}
+
+.worker-stat strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-base);
+}
+
+/* ── Right stat (price) ─────────────────────────────────── */
+.stat-right {
+  background: #f9fafb;
+}
+
+.stat-accent {
+  color: #059669 !important;
+  font-size: 1rem;
+  font-weight: 700;
+}

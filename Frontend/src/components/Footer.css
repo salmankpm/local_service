@@ -1,0 +1,150 @@
+/* =========================================================
+   Footer.css – styles for the Footer component
+   ========================================================= */
+
+/* ── Variables ─────────────────────────────────────────── */
+:root {
+  --footer-bg: #111827;
+  --footer-border: #1f2937;
+  --footer-bottom-bg: #0d1117;
+
+  --footer-text: #9ca3af;
+  --footer-text-hover: #f9fafb;
+  --footer-heading: #f3f4f6;
+  --footer-brand-color: #ffffff;
+  --footer-accent: #4f46e5;
+
+  --footer-bottom-text: #6b7280;
+
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition: 0.15s ease;
+}
+
+/* ── Wrapper ────────────────────────────────────────────── */
+.footer-wrapper {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--footer-border);
+  font-family: var(--font-sans);
+}
+
+/* ── Main grid container ────────────────────────────────── */
+.footer-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+}
+
+/* ── Brand column ───────────────────────────────────────── */
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--footer-brand-color);
+}
+
+.footer-accent {
+  color: var(--footer-accent);
+}
+
+.footer-desc {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--footer-text);
+  margin: 0;
+  max-width: 280px;
+}
+
+/* ── Link columns ───────────────────────────────────────── */
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-col-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--footer-heading);
+  margin: 0;
+}
+
+/* ── Links ──────────────────────────────────────────────── */
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link {
+  font-size: 0.875rem;
+  color: var(--footer-text);
+  text-decoration: none;
+  transition: color var(--transition), padding-left var(--transition);
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: var(--footer-text-hover);
+  padding-left: 4px;
+}
+
+/* ── Bottom bar ─────────────────────────────────────────── */
+.footer-bottom {
+  border-top: 1px solid var(--footer-border);
+  background: var(--footer-bottom-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  max-width: 100%;
+}
+
+.footer-bottom-text {
+  font-size: 0.8125rem;
+  color: var(--footer-bottom-text);
+  margin: 0;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+    padding: 40px 20px 36px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    padding: 16px 20px;
+  }
+}

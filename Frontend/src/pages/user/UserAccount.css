@@ -1,0 +1,48 @@
+/* ──────────────────────────────────────────
+   PAYMENT PAGE
+────────────────────────────────────────── */
+.payment-container { max-width:36rem; margin:0 auto; padding:64px 24px; padding-top:100px; }
+.payment-title { font-family:'Fraunces',serif; font-size:2.25rem; font-weight:900; margin-bottom:4px; }
+.payment-subtitle { font-size:0.875rem; color:var(--muted); margin-bottom:40px; }
+
+.payment-card { background: var(--white); border:1px solid rgba(13, 11, 8, 0.1); border-radius:4px; padding:32px; margin-bottom:24px; }
+.payment-card-title { font-family:'Fraunces',serif; font-size:1.125rem; font-weight:700; margin-bottom:20px; }
+.payment-card-title-b { font-family:'Fraunces',serif; font-size:1.125rem; font-weight:700; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid rgba(13, 11, 8, 0.08); }
+
+.payment-summary-row { display:flex; justify-content:space-between; font-size:0.875rem; padding:8px 0; border-bottom:1px solid rgba(13, 11, 8, 0.05); }
+.payment-summary-row:last-child { border-bottom:none; }
+.payment-total-row { display:flex; justify-content:space-between; align-items:center; font-size:0.875rem; font-weight:700; margin-top:16px; padding-top:16px; border-top:1px solid rgba(13, 11, 8, 0.08); }
+.payment-total-amount { font-family:'Fraunces',serif; font-size:1.5rem; color:var(--accent); }
+
+.payment-methods { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+.payment-method-badge { border:1px solid rgba(13, 11, 8, 0.15); border-radius:4px; padding:6px 12px; font-size:0.75rem; font-weight:500; }
+.payment-secure-text { font-size:11px; color:var(--muted); text-align:center; margin-top:12px; }
+.payment-link-btn { width:100%; text-align:center; font-size:0.875rem; color:var(--muted); background:none; border:none; cursor:pointer; transition:color var(--transition); }
+.payment-link-btn:hover { color:var(--ink); }
+
+/* ──────────────────────────────────────────
+   PROFILE PAGE
+────────────────────────────────────────── */
+.profile-header { background:var(--ink); padding:56px 48px; display:flex; align-items:center; gap:32px; }
+.profile-avatar { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--accent), #fb923c); border:4px solid rgba(13, 11, 8, 0.15); display:flex; align-items:center; justify-content:center; font-size:2.25rem; flex-shrink:0; color:white; }
+.profile-name { font-family:'Fraunces',serif; font-size:1.875rem; font-weight:900; color:var(--cream); }
+.profile-meta { font-size:0.875rem; color:rgba(245,240,232,0.5); margin-top:4px; }
+
+.profile-content-grid { padding:48px; display:grid; grid-template-columns:1fr 300px; gap:40px; }
+.profile-card { background: var(--white); border:1px solid rgba(13, 11, 8, 0.1); border-radius:4px; padding:32px; }
+.profile-card-title { font-family:'Fraunces',serif; font-size:1.25rem; font-weight:700; margin-bottom:24px; padding-bottom:12px; border-bottom:1px solid rgba(13, 11, 8, 0.08); }
+.profile-form { display:flex; flex-direction:column; gap:16px; }
+
+.profile-side-card { background: var(--white); border:1px solid rgba(13, 11, 8, 0.1); border-radius:4px; padding:24px; }
+.profile-side-title { font-family:'Fraunces',serif; font-size:1rem; font-weight:700; margin-bottom:16px; }
+.profile-link { display:flex; align-items:center; gap:12px; font-size:0.875rem; color:var(--muted); background:none; border:none; cursor:pointer; padding:8px 0; text-align:left; transition:color var(--transition); width:100%; }
+.profile-link:hover { color:var(--ink); }
+
+.btn-outline-danger { width:100%; border:1px solid rgba(200,71,26,0.3); color:var(--accent); font-size:0.875rem; padding:10px 0; border-radius:4px; background:none; cursor:pointer; transition:background var(--transition), color var(--transition); }
+.btn-outline-danger:hover { background:var(--accent); color:var(--white); }
+
+@media (max-width: 768px) {
+  .profile-header { padding:48px 24px; flex-direction:column; text-align:center; gap:24px; }
+  .profile-content-grid { padding:32px 24px; grid-template-columns:1fr; }
+  .payment-container { padding:80px 24px 40px; }
+}
