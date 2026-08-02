@@ -66,23 +66,13 @@ const getWorkerById = asyncHandler(async (req, res) => {
 });
 
 // ─────────────────────────────────────────────
-//  @route  POST /api/workers/register
-//  @access Private (user)
+//  @route  GET /api/workers/profile
+//  @access Private (worker)
 // ─────────────────────────────────────────────
-const registerAsWorker = asyncHandler(async (req, res) => {
-  const { skills, bio, experience, hourlyRate, serviceRadius } = req.body;
-
-  const exists = await Worker.findOne({ user: req.user._id });
-  if (exists) { res.status(409); throw new Error('Already registered as a worker'); }
-
-  const worker = await Worker.create({
-    user: req.user._id,
-    skills: Array.isArray(skills) ? skills : [skills],
-    bio, experience, hourlyRate, serviceRadius,
-  });
-
-  await User.findByIdAndUpdate(req.user._id, { role: 'worker' });
-  res.status(201).json({ success: true, worker });
+const getMyWorkerProfile = asyncHandler(async (req, res) => {
+  const worker = await Worker.findOne({ user: req.user._id });
+  if (!worker) { res.status(404); throw new Error('Worker profile not found'); }
+  res.json({ success: true, worker });
 });
 
 // ─────────────────────────────────────────────
@@ -191,8 +181,39 @@ const adminCreateWorker = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, worker });
 });
 
+// ─────────────────────────────────────────────
+//  @route  PUT /api/workers/:id/admin-update
+//  @access Admin
+// ─────────────────────────────────────────────
+const adminUpdateWorker = asyncHandler(async (req, res) => {
+  const { name, phone, password, skills, hourlyRate, experience, bio } = req.body;
+
+  const worker = await Worker.findById(req.params.id);
+  if (!worker) { res.status(404); throw new Error('Worker not found'); }
+
+  // Update associated user details
+  const userUpdates = { name, phone };
+  if (password) {
+    const bcrypt = require('bcryptjs');
+    userUpdates.passwordHash = await bcrypt.hash(password, 12);
+  }
+  await User.findByIdAndUpdate(worker.user, userUpdates);
+
+  // Update worker profile details
+  worker.skills = Array.isArray(skills) ? skills : (skills || '').split(',').map(s => s.trim()).filter(Boolean);
+  worker.hourlyRate = Number(hourlyRate) || 0;
+  worker.experience = Number(experience) || 0;
+  worker.bio = bio || '';
+  await worker.save();
+
+  await worker.populate('user', 'name phone avatar location createdAt');
+
+  res.json({ success: true, worker });
+});
+
 module.exports = {
-  getWorkers, getWorkerById, registerAsWorker,
+  getWorkers, getWorkerById, getMyWorkerProfile,
   updateWorkerProfile, setAvailability,
-  approveWorker, suspendWorker, uploadDocument, adminCreateWorker
+  approveWorker, suspendWorker, uploadDocument, adminCreateWorker,
+  adminUpdateWorker
 };

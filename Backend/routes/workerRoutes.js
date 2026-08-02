@@ -2,9 +2,10 @@ const router  = require('express').Router();
 const multer  = require('multer');
 const path    = require('path');
 const {
-  getWorkers, getWorkerById, registerAsWorker,
+  getWorkers, getWorkerById, getMyWorkerProfile,
   updateWorkerProfile, setAvailability,
-  approveWorker, suspendWorker, uploadDocument, adminCreateWorker
+  approveWorker, suspendWorker, uploadDocument, adminCreateWorker,
+  adminUpdateWorker
 } = require('../controllers/workerController');
 const { protect }   = require('../middleware/authMiddleware');
 const { authorise } = require('../middleware/roleMiddleware');
@@ -24,12 +25,12 @@ const upload = multer({
   },
 });
 
-// Public
+// Public / Profile / Custom
 router.get ('/',              getWorkers);
+router.get ('/profile',        protect, authorise('worker','admin'), getMyWorkerProfile);
 router.get ('/:id',           getWorkerById);
 
 // Worker
-router.post('/register',       protect, registerAsWorker);
 router.put ('/profile',        protect, authorise('worker','admin'), updateWorkerProfile);
 router.put ('/availability',   protect, authorise('worker','admin'), setAvailability);
 router.post('/upload-doc',     protect, authorise('worker','admin'), upload.single('document'), uploadDocument);
@@ -38,5 +39,6 @@ router.post('/upload-doc',     protect, authorise('worker','admin'), upload.sing
 router.put ('/:id/approve',    protect, authorise('admin'), approveWorker);
 router.put ('/:id/suspend',    protect, authorise('admin'), suspendWorker);
 router.post('/admin-create',   protect, authorise('admin'), adminCreateWorker);
+router.put ('/:id/admin-update', protect, authorise('admin'), adminUpdateWorker);
 
 module.exports = router;
