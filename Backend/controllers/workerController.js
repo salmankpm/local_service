@@ -49,6 +49,18 @@ const getWorkers = asyncHandler(async (req, res) => {
 });
 
 // ─────────────────────────────────────────────
+//  @route  GET /api/workers/admin/all
+//  @access Admin
+// ─────────────────────────────────────────────
+const adminGetAllWorkers = asyncHandler(async (req, res) => {
+  const workers = await Worker.find()
+    .populate('user', 'name phone email avatar location isActive createdAt')
+    .sort({ createdAt: -1 });
+
+  res.json({ success: true, total: workers.length, workers });
+});
+
+// ─────────────────────────────────────────────
 //  @route  GET /api/workers/:id
 //  @access Public
 // ─────────────────────────────────────────────
@@ -112,7 +124,7 @@ const setAvailability = asyncHandler(async (req, res) => {
 const approveWorker = asyncHandler(async (req, res) => {
   const worker = await Worker.findByIdAndUpdate(
     req.params.id,
-    { isApproved: true },
+    { isApproved: true, isSuspended: false },
     { new: true }
   );
   if (!worker) { res.status(404); throw new Error('Worker not found'); }
@@ -124,12 +136,17 @@ const approveWorker = asyncHandler(async (req, res) => {
 //  @access Admin
 // ─────────────────────────────────────────────
 const suspendWorker = asyncHandler(async (req, res) => {
-  const worker = await Worker.findByIdAndUpdate(
-    req.params.id,
-    { isSuspended: !( await Worker.findById(req.params.id) ).isSuspended },
-    { new: true }
-  );
-  res.json({ success: true, isSuspended: worker.isSuspended });
+  const existing = await Worker.findById(req.params.id);
+  if (!existing) { res.status(404); throw new Error('Worker not found'); }
+
+  const nextSuspended = typeof req.body?.isSuspended === 'boolean'
+    ? req.body.isSuspended
+    : !existing.isSuspended;
+
+  existing.isSuspended = nextSuspended;
+  await existing.save();
+
+  res.json({ success: true, isSuspended: existing.isSuspended, worker: existing });
 });
 
 // ─────────────────────────────────────────────
@@ -212,7 +229,7 @@ const adminUpdateWorker = asyncHandler(async (req, res) => {
 });
 
 module.exports = {
-  getWorkers, getWorkerById, getMyWorkerProfile,
+  getWorkers, adminGetAllWorkers, getWorkerById, getMyWorkerProfile,
   updateWorkerProfile, setAvailability,
   approveWorker, suspendWorker, uploadDocument, adminCreateWorker,
   adminUpdateWorker

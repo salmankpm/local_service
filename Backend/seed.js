@@ -7,8 +7,14 @@ dotenv.config();
 
 const seedDatabase = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/sewa');
-    console.log('Connected to MongoDB');
+    try {
+      await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 4000 });
+      console.log('Connected to MongoDB Atlas');
+    } catch (e) {
+      console.log('Atlas failed, connecting to local MongoDB...');
+      await mongoose.connect('mongodb://127.0.0.1:27017/sewa', { serverSelectionTimeoutMS: 4000 });
+      console.log('Connected to Local MongoDB');
+    }
 
     // Clear existing
     await User.deleteMany();

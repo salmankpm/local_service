@@ -12,13 +12,14 @@ const Payment = require('./models/Payment');
 
 const clearDatabase = async () => {
   try {
-    const mongoUri = process.env.MONGO_URI;
-    if (!mongoUri) {
-      throw new Error('MONGO_URI is not defined in the environment variables');
+    try {
+      await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 4000 });
+      console.log('✅ Connected to MongoDB Atlas');
+    } catch (e) {
+      console.log('Atlas connection failed, connecting to local MongoDB...');
+      await mongoose.connect('mongodb://127.0.0.1:27017/sewa', { serverSelectionTimeoutMS: 4000 });
+      console.log('✅ Connected to Local MongoDB');
     }
-
-    await mongoose.connect(mongoUri);
-    console.log('✅ Connected to MongoDB');
 
     const workerRes = await Worker.deleteMany({});
     console.log(`Deleted ${workerRes.deletedCount} workers`);

@@ -81,6 +81,10 @@ const getAllUsers = asyncHandler(async (req, res) => {
 const toggleUserActive = asyncHandler(async (req, res) => {
   const user = await User.findById(req.params.id);
   if (!user) { res.status(404); throw new Error('User not found'); }
+  if (String(user._id) === String(req.user._id)) {
+    res.status(400);
+    throw new Error('Cannot suspend your own admin account');
+  }
   user.isActive = !user.isActive;
   await user.save();
   res.json({ success: true, isActive: user.isActive });

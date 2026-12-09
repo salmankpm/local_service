@@ -23,7 +23,7 @@ const app = express();
 const allowedOrigin =
   process.env.NODE_ENV === 'production'
     ? process.env.CLIENT_URL
-    : ['http://localhost:5173'];
+    : ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:3000', 'http://127.0.0.1:5173', 'http://127.0.0.1:5174'];
 
 app.use(
   cors({
@@ -46,6 +46,7 @@ app.use('/api/workers', require('./routes/workerRoutes'));
 app.use('/api/bookings', require('./routes/bookingRoutes'));
 app.use('/api/reviews', require('./routes/reviewRoutes'));
 app.use('/api/payments', require('./routes/paymentRoutes'));
+app.use('/api/admin', require('./routes/adminRoutes'));
 
 // Health check
 app.get('/api/health', (req, res) => {

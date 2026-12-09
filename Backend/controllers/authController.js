@@ -68,7 +68,7 @@ const register = asyncHandler(async (req, res) => {
   const userObj = { name, phone };
   if (email) userObj.email = email;
   if (password) userObj.passwordHash = password;
-  if (role) userObj.role = role;
+  if (role && ['user', 'worker'].includes(role)) userObj.role = role;
 
   const user = await User.create(userObj);
 
@@ -94,10 +94,13 @@ const register = asyncHandler(async (req, res) => {
 //  @access Public
 // ─────────────────────────────────────────────
 const login = asyncHandler(async (req, res) => {
-  const { phone, password } = req.body;
-  if (!phone || !password) { res.status(400); throw new Error('Phone and password required'); }
+  const { phone, email, password } = req.body;
+  const identifier = (phone || email || '').trim();
+  if (!identifier || !password) { res.status(400); throw new Error('Phone or email, and password are required'); }
 
-  const user = await User.findOne({ phone }).select('+passwordHash');
+  const user = await User.findOne({
+    $or: [{ phone: identifier }, { email: identifier.toLowerCase() }],
+  }).select('+passwordHash');
   if (!user || !(await user.matchPassword(password))) {
     res.status(401); throw new Error('Invalid credentials');
   }

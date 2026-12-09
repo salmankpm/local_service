@@ -87,16 +87,28 @@ const getMyBookings = asyncHandler(async (req, res) => {
 //  @access Admin
 // ─────────────────────────────────────────────
 const getAllBookings = asyncHandler(async (req, res) => {
-  const { status, page = 1, limit = 20, search } = req.query;
+  const { status, page = 1, limit = 100, search } = req.query;
   const filter = {};
   if (status) filter.status = status;
+
+  if (search) {
+    const matchingUsers = await User.find({
+      name: { $regex: search, $options: 'i' },
+    }).select('_id');
+    const matchingIds = matchingUsers.map((u) => u._id);
+    filter.$or = [
+      { service: { $regex: search, $options: 'i' } },
+      { user: { $in: matchingIds } },
+      { worker: { $in: matchingIds } },
+    ];
+  }
 
   const total    = await Booking.countDocuments(filter);
   const bookings = await Booking.find(filter)
     .populate('user',   'name phone')
     .populate('worker', 'name phone')
     .sort({ createdAt: -1 })
-    .skip((page - 1) * limit)
+    .skip((page - 1) * Number(limit))
     .limit(Number(limit));
 
   res.json({ success: true, total, page: Number(page), bookings });

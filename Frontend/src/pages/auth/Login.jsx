@@ -18,7 +18,10 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     try {
-      const { data } = await authService.login(form);
+      const { data } = await authService.login({
+        phone: form.phone.trim(),
+        password: form.password,
+      });
       login(data.token, data.user);
       toast.success(`Welcome back, ${data.user.name.split(' ')[0]}!`);
       const dest = data.user.role === 'admin'
@@ -104,10 +107,12 @@ export default function Login() {
 
           <form onSubmit={useOtp ? handleSendOtp : handleLogin} className="auth-form">
             <div className="auth-field">
-              <label className="auth-label">Phone number</label>
+              <label className="auth-label">
+                {useOtp ? 'Phone number' : 'Phone number or Email'}
+              </label>
               <input
                 className="auth-input"
-                placeholder="+91 98765 43210"
+                placeholder={useOtp ? '+91 98765 43210' : '+91 98765 43210 or admin@sewa.com'}
                 value={form.phone}
                 onChange={set('phone')}
                 required

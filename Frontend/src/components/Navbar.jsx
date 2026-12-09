@@ -113,6 +113,9 @@ export default function Navbar() {
                     {isWorker && (
                       <Link to="/worker-dashboard" className="dropdown-item" onClick={() => setDropOpen(false)}>Worker panel</Link>
                     )}
+                    {isAdmin && (
+                      <Link to="/admin" className="dropdown-item" onClick={() => setDropOpen(false)}>Admin panel</Link>
+                    )}
                     <div className="dropdown-divider" />
                     <button
                       className="dropdown-item text-danger"

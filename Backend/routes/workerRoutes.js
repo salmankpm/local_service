@@ -2,7 +2,7 @@ const router  = require('express').Router();
 const multer  = require('multer');
 const path    = require('path');
 const {
-  getWorkers, getWorkerById, getMyWorkerProfile,
+  getWorkers, adminGetAllWorkers, getWorkerById, getMyWorkerProfile,
   updateWorkerProfile, setAvailability,
   approveWorker, suspendWorker, uploadDocument, adminCreateWorker,
   adminUpdateWorker
@@ -27,7 +27,8 @@ const upload = multer({
 
 // Public / Profile / Custom
 router.get ('/',              getWorkers);
-router.get ('/profile',        protect, authorise('worker','admin'), getMyWorkerProfile);
+router.get ('/admin/all',     protect, authorise('admin'), adminGetAllWorkers);
+router.get ('/profile',       protect, authorise('worker','admin'), getMyWorkerProfile);
 router.get ('/:id',           getWorkerById);
 
 // Worker

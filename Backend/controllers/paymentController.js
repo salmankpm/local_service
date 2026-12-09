@@ -84,7 +84,9 @@ const verifyPayment = asyncHandler(async (req, res) => {
 
   // Real-time socket
   const io = req.app.get('io');
-  io.to(`booking:${bookingId}`).emit('payment-success', { bookingId, amount: booking.amount });
+  if (io) {
+    io.to(`booking:${bookingId}`).emit('payment-success', { bookingId, amount: booking.amount });
+  }
 
   res.json({ success: true, payment, booking });
 });
